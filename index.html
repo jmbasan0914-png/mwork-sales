@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWORK | Executive Sales Operations</title>
+<style>
+
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --navy-950:#0a1628;
+  --navy-900:#0f1f38;
+  --navy-800:#15294a;
+  --navy-700:#1c3460;
+  --navy-600:#274478;
+  --navy-500:#34568f;
+  --blue-accent:#3b82f6;
+  --blue-bright:#5b9bff;
+  --gold:#d4a843;
+  --white:#ffffff;
+  --paper:#f7f8fa;
+  --ink:#0f1f38;
+  --ink-soft:#5a6b85;
+  --line:#e2e6ed;
+  --green:#1e9e6b;
+  --green-bg:#e6f7ef;
+  --yellow:#b8860b;
+  --yellow-bg:#fdf3d9;
+  --red:#c43d3d;
+  --red-bg:#fbe9e9;
+  --radius-lg:14px;
+  --radius-md:10px;
+  --radius-sm:6px;
+  --shadow-card:0 1px 2px rgba(15,31,56,0.06), 0 8px 24px -8px rgba(15,31,56,0.10);
+  --shadow-pop:0 4px 8px rgba(15,31,56,0.08), 0 16px 40px -12px rgba(15,31,56,0.18);
+  --font-display:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif;
+  --font-body:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:600;}
+p{margin:0;}
+button{font-family:var(--font-body);cursor:pointer;}
+input,select,textarea{font-family:var(--font-body);}
+::selection{background:var(--blue-accent);color:#fff;}
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#c7cedb;border-radius:10px;}
+::-webkit-scrollbar-thumb:hover{background:#a8b3c5;}
+
+/* ============ APP SHELL ============ */
+.app-shell{display:flex;min-height:100vh;}
+
+/* ---- SIDEBAR ---- */
+.sidebar{
+  width:248px;
+  flex-shrink:0;
+  background:linear-gradient(185deg,var(--navy-950) 0%, var(--navy-900) 100%);
+  color:#dce4f2;
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:0;
+  height:100vh;
+  z-index:50;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:24px 22px 22px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.brand-mark{
+  width:38px;height:38px;
+  border-radius:9px;
+  background:linear-gradient(135deg,var(--gold),#a87a23);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:17px;
+  color:var(--navy-950);
+  flex-shrink:0;
+}
+.brand-text .brand-name{font-family:var(--font-display);font-size:17px;font-weight:700;color:#fff;letter-spacing:0.3px;}
+.brand-text .brand-sub{font-size:10.5px;color:#7f93b8;letter-spacing:1.6px;text-transform:uppercase;margin-top:2px;}
+
+.nav-list{list-style:none;margin:0;padding:14px 12px;flex:1;overflow-y:auto;}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 12px;margin-bottom:2px;
+  border-radius:8px;
+  color:#a9b8d4;
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background 0.15s, color 0.15s;
+  user-select:none;
+}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:0.85;}
+.nav-item:hover{background:rgba(255,255,255,0.06);color:#fff;}
+.nav-item.active{background:var(--navy-700);color:#fff;}
+.nav-item.active svg{opacity:1;color:var(--blue-bright);}
+.nav-section-label{
+  font-size:10px;letter-spacing:1.4px;text-transform:uppercase;
+  color:#5f7393;padding:16px 12px 6px;font-weight:600;
+}
+.sidebar-footer{
+  padding:16px 22px;border-top:1px solid rgba(255,255,255,0.08);
+  font-size:11px;color:#5f7393;
+}
+.sidebar-footer .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px;}
+
+/* ---- MAIN ---- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(247,248,250,0.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:18px 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;
+}
+.topbar-title{font-size:21px;color:var(--navy-950);}
+.topbar-date{font-size:12.5px;color:var(--ink-soft);margin-top:2px;font-weight:500;}
+.topbar-actions{display:flex;gap:10px;align-items:center;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border-radius:9px;border:1px solid transparent;
+  font-size:13px;font-weight:600;letter-spacing:0.1px;
+  transition:transform 0.08s, box-shadow 0.15s, background 0.15s;
+  white-space:nowrap;
+}
+.btn svg{width:14px;height:14px;}
+.btn:active{transform:scale(0.97);}
+.btn-primary{background:var(--navy-900);color:#fff;box-shadow:var(--shadow-card);}
+.btn-primary:hover{background:var(--navy-800);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#b8862e);color:var(--navy-950);}
+.btn-gold:hover{filter:brightness(1.05);}
+.btn-ghost{background:#fff;color:var(--navy-900);border-color:var(--line);}
+.btn-ghost:hover{border-color:var(--navy-500);background:#fafbfd;}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:7px;}
+.btn-danger-ghost{background:#fff;color:var(--red);border-color:#f0d3d3;}
+.btn-danger-ghost:hover{background:var(--red-bg);}
+
+.content{padding:28px 32px 60px;flex:1;}
+.view{display:none;}
+.view.active{display:block;}
+
+/* ============ DASHBOARD TOOLBAR ============ */
+.dash-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;
+}
+.dash-toolbar-label{
+  font-size:11px;letter-spacing:1.2px;text-transform:uppercase;
+  color:var(--ink-soft);font-weight:700;
+}
+
+/* ============ KPI CARDS ============ */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:16px;
+  margin-bottom:24px;
+}
+.kpi-card{
+  background:#fff;
+  border-radius:var(--radius-lg);
+  padding:20px 20px 18px;
+  box-shadow:var(--shadow-card);
+  border:1px solid var(--line);
+  position:relative;
+  overflow:hidden;
+}
+.kpi-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:3px;
+  background:var(--accent,var(--navy-700));
+}
+.kpi-card.c-posted{--accent:var(--yellow);}
+.kpi-card.c-inhouse{--accent:var(--green);}
+.kpi-card.c-cancel{--accent:var(--red);}
+.kpi-card.c-mtd{--accent:var(--blue-accent);}
+.kpi-card.c-conv{--accent:var(--gold);}
+.kpi-card.c-target{--accent:var(--navy-700);}
+
+.kpi-label{
+  font-size:11px;letter-spacing:0.8px;text-transform:uppercase;
+  color:var(--ink-soft);font-weight:700;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.kpi-icon{width:15px;height:15px;color:var(--accent,var(--navy-500));opacity:0.7;}
+.kpi-value{font-family:var(--font-display);font-size:34px;font-weight:700;color:var(--navy-950);line-height:1;}
+.kpi-value .unit{font-size:16px;color:var(--ink-soft);font-weight:500;margin-left:4px;}
+.kpi-foot{font-size:11.5px;color:var(--ink-soft);margin-top:8px;font-weight:500;}
+.kpi-foot.up{color:var(--green);}
+.kpi-foot.down{color:var(--red);}
+
+/* ============ TARGET PROGRESS ============ */
+.section-card{
+  background:#fff;border-radius:var(--radius-lg);
+  border:1px solid var(--line);box-shadow:var(--shadow-card);
+  padding:24px 26px;margin-bottom:24px;
+}
+.section-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:18px;flex-wrap:wrap;gap:8px;
+}
+.section-head h2{font-size:18px;color:var(--navy-950);}
+.section-head .section-eyebrow{
+  font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;
+  color:var(--ink-soft);font-weight:700;display:block;margin-bottom:3px;
+}
+.section-head-meta{font-size:12.5px;color:var(--ink-soft);font-weight:500;}
+
+.progress-stats{display:flex;gap:36px;margin-bottom:18px;flex-wrap:wrap;}
+.progress-stat .num{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--navy-950);}
+.progress-stat .lbl{font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.6px;font-weight:700;margin-top:2px;}
+.progress-track{
+  width:100%;height:22px;background:var(--navy-950);border-radius:30px;
+  position:relative;overflow:hidden;border:1px solid var(--navy-900);
+}
+.progress-fill{
+  height:100%;border-radius:30px;
+  background:linear-gradient(90deg,var(--blue-accent),var(--gold));
+  display:flex;align-items:center;justify-content:flex-end;
+  transition:width 0.6s cubic-bezier(.4,0,.2,1);
+  min-width:22px;
+}
+.progress-fill span{font-size:11px;font-weight:700;color:var(--navy-950);padding-right:10px;white-space:nowrap;}
+.progress-track-labels{display:flex;justify-content:space-between;margin-top:8px;font-size:11.5px;color:var(--ink-soft);font-weight:600;}
+
+/* ============ FORMS ============ */
+.form-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.span-2{grid-column:span 2;}
+.field label{font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.4px;}
+.field input,.field select{
+  border:1.5px solid var(--line);border-radius:8px;
+  padding:10px 12px;font-size:14px;color:var(--ink);
+  background:#fbfcfd;transition:border-color 0.15s, background 0.15s;
+}
+.field input:focus,.field select:focus{
+  outline:none;border-color:var(--blue-accent);background:#fff;
+}
+.field input::placeholder{color:#a8b3c5;}
+.form-actions{display:flex;gap:10px;margin-top:18px;justify-content:flex-end;}
+
+/* ============ PASTE BOX ============ */
+.paste-box{
+  background:linear-gradient(135deg,#fbf8f0,#f7f1e3);
+  border:1.5px dashed #e3cc94;
+  border-radius:var(--radius-md);
+  padding:16px 18px;
+  margin-bottom:20px;
+}
+.paste-box-head{
+  display:flex;align-items:center;gap:9px;
+  font-size:12.5px;font-weight:700;color:#8a6d2f;
+  margin-bottom:10px;
+}
+.paste-box-head svg{width:16px;height:16px;flex-shrink:0;}
+#pasteTextarea{
+  width:100%;border:1.5px solid #e3cc94;border-radius:8px;
+  padding:11px 13px;font-size:13.5px;font-family:var(--font-body);
+  background:#fff;resize:vertical;color:var(--ink);
+  min-height:64px;
+}
+#pasteTextarea:focus{outline:none;border-color:var(--gold);}
+.paste-box-actions{display:flex;align-items:center;gap:14px;margin-top:10px;}
+#pasteStatusMsg{font-size:12.5px;font-weight:600;color:var(--green);}
+#pasteStatusMsg.warn{color:var(--yellow);}
+
+.parse-warning{
+  background:var(--yellow-bg);border:1.5px solid #ecd28a;border-radius:var(--radius-md);
+  padding:13px 16px;margin-bottom:20px;font-size:13px;color:#8a6d2f;
+  display:flex;align-items:flex-start;gap:10px;line-height:1.5;
+}
+.parse-warning svg{width:17px;height:17px;flex-shrink:0;margin-top:1px;color:var(--yellow);}
+.parse-warning strong{color:#6b5320;}
+
+/* ============ TABLE ============ */
+.table-controls{
+  display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;
+}
+.search-box{
+  position:relative;flex:1;min-width:200px;max-width:320px;
+}
+.search-box svg{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;color:var(--ink-soft);
+}
+.search-box input{
+  width:100%;padding:9px 12px 9px 34px;border:1.5px solid var(--line);
+  border-radius:8px;font-size:13.5px;background:#fbfcfd;
+}
+.search-box input:focus{outline:none;border-color:var(--blue-accent);background:#fff;}
+.filter-select{
+  padding:9px 30px 9px 12px;border:1.5px solid var(--line);border-radius:8px;
+  font-size:13px;background:#fbfcfd;color:var(--ink);font-weight:500;
+  appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235a6b85'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+}
+.filter-select:focus{outline:none;border-color:var(--blue-accent);}
+
+.table-wrap{overflow-x:auto;border-radius:var(--radius-md);border:1px solid var(--line);}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+thead tr{background:var(--navy-950);}
+thead th{
+  padding:11px 14px;text-align:left;color:#cdd8ec;
+  font-size:10.5px;text-transform:uppercase;letter-spacing:0.7px;font-weight:700;
+  white-space:nowrap;
+}
+tbody tr{border-bottom:1px solid var(--line);transition:background 0.1s;}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#f4f7fb;}
+tbody td{padding:11px 14px;color:var(--ink);white-space:nowrap;}
+tbody td.client-cell{font-weight:600;}
+tbody td.vin-cell{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);}
+
+.status-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:700;
+}
+.status-pill::before{content:'';width:6px;height:6px;border-radius:50%;}
+.status-Posted{background:var(--yellow-bg);color:var(--yellow);}
+.status-Posted::before{background:var(--yellow);}
+.status-In-House{background:var(--green-bg);color:var(--green);}
+.status-In-House::before{background:var(--green);}
+.status-Cancelled{background:var(--red-bg);color:var(--red);}
+.status-Cancelled::before{background:var(--red);}
+
+.row-actions{display:flex;gap:6px;}
+.icon-btn{
+  width:30px;height:30px;border-radius:7px;border:1px solid var(--line);
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  color:var(--ink-soft);transition:all 0.15s;
+}
+.icon-btn:hover{border-color:var(--blue-accent);color:var(--blue-accent);background:#eff5ff;}
+.icon-btn.danger:hover{border-color:var(--red);color:var(--red);background:var(--red-bg);}
+.icon-btn svg{width:14px;height:14px;}
+
+.empty-state{
+  text-align:center;padding:50px 20px;color:var(--ink-soft);
+}
+.empty-state svg{width:42px;height:42px;color:#c7cedb;margin-bottom:12px;}
+.empty-state p{font-size:14px;font-weight:600;color:var(--ink-soft);}
+.empty-state span{font-size:12.5px;color:#a8b3c5;display:block;margin-top:4px;}
+
+/* ============ REPORTS ============ */
+.report-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.report-tile{
+  background:var(--navy-950);border-radius:var(--radius-md);padding:18px;color:#fff;
+}
+.report-tile .t-label{font-size:11px;text-transform:uppercase;letter-spacing:0.7px;color:#8fa3c2;font-weight:700;}
+.report-tile .t-val{font-family:var(--font-display);font-size:28px;font-weight:700;margin-top:6px;}
+
+.region-table-title{
+  font-size:13px;font-weight:700;color:var(--navy-950);
+  margin:22px 0 10px;display:flex;align-items:center;gap:8px;
+}
+.region-table-title::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--blue-accent);}
+
+.rank-badge{
+  width:24px;height:24px;border-radius:6px;background:var(--navy-950);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;
+}
+.rank-badge.gold{background:linear-gradient(135deg,var(--gold),#a87a23);}
+.rank-badge.silver{background:#9aa7bd;}
+.rank-badge.bronze{background:#b87a4a;}
+
+.bar-cell{display:flex;align-items:center;gap:8px;}
+.bar-track{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden;min-width:60px;}
+.bar-fill{height:100%;background:var(--green);border-radius:4px;}
+
+/* ============ SETTINGS ============ */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.settings-card{border:1px solid var(--line);border-radius:var(--radius-md);padding:20px;}
+.settings-card h3{font-size:14.5px;margin-bottom:14px;color:var(--navy-950);}
+.target-row{display:flex;gap:12px;align-items:flex-end;}
+.danger-zone{
+  border:1.5px dashed #f0c4c4;background:var(--red-bg);border-radius:var(--radius-md);
+  padding:18px;margin-top:18px;
+}
+.danger-zone h4{font-size:13px;color:var(--red);margin-bottom:6px;}
+.danger-zone p{font-size:12.5px;color:#9a4a4a;margin-bottom:12px;}
+
+/* ============ SYNC STATUS ============ */
+.sync-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;}
+.sync-dot.offline{background:#c7cedb;}
+.sync-dot.connected{background:var(--green);}
+.sync-dot.syncing{background:var(--gold);animation:pulse 1s infinite;}
+.sync-dot.error{background:var(--red);}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+/* ============ SETUP STEPS ============ */
+.setup-steps{margin:0;padding-left:0;list-style:none;counter-reset:step;}
+.setup-steps li{
+  counter-increment:step;
+  position:relative;
+  padding:12px 0 12px 38px;
+  font-size:13px;color:var(--ink-soft);line-height:1.6;
+  border-bottom:1px solid var(--line);
+}
+.setup-steps li:last-child{border-bottom:none;}
+.setup-steps li::before{
+  content:counter(step);
+  position:absolute;left:0;top:11px;
+  width:24px;height:24px;border-radius:7px;
+  background:var(--navy-950);color:#fff;
+  font-size:11.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.setup-steps strong{color:var(--navy-950);}
+.setup-steps code{
+  background:#f0f2f6;border-radius:4px;padding:1px 6px;
+  font-family:var(--font-mono);font-size:12px;color:var(--navy-700);
+}
+.setup-steps a{color:var(--blue-accent);text-decoration:none;font-weight:600;}
+.setup-steps a:hover{text-decoration:underline;}
+
+/* ============ TOAST ============ */
+.toast-stack{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:10px;}
+.toast{
+  background:var(--navy-950);color:#fff;padding:13px 18px;border-radius:9px;
+  font-size:13px;font-weight:600;box-shadow:var(--shadow-pop);
+  display:flex;align-items:center;gap:10px;min-width:240px;
+  animation:toastIn 0.25s ease-out;
+}
+.toast.success{border-left:3px solid var(--green);}
+.toast.error{border-left:3px solid var(--red);}
+.toast svg{width:16px;height:16px;flex-shrink:0;}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============ MODAL ============ */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,22,40,0.55);backdrop-filter:blur(2px);
+  display:none;align-items:center;justify-content:center;z-index:150;padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal-box{
+  background:#fff;border-radius:var(--radius-lg);padding:26px;max-width:420px;width:100%;
+  box-shadow:var(--shadow-pop);
+}
+.modal-box h3{font-size:17px;margin-bottom:8px;}
+.modal-box p{font-size:13.5px;color:var(--ink-soft);margin-bottom:20px;line-height:1.5;}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;}
+
+/* ============ REP MANAGEMENT MODAL ============ */
+.modal-box-wide{
+  max-width:980px;
+  max-height:88vh;
+  overflow-y:auto;
+}
+.modal-head{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  margin-bottom:18px;
+}
+.modal-head h3{margin-bottom:2px;}
+.rep-modal-toolbar{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px;
+}
+.rep-table-wrap{max-height:54vh;overflow-y:auto;}
+.optional-tag{
+  font-size:10px;text-transform:none;letter-spacing:0;font-weight:600;
+  color:#a8b3c5;margin-left:4px;
+}
+.rep-location-assign{
+  background:#fafbfd;border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:16px;margin-top:6px;
+}
+.rep-location-assign-label{
+  font-size:11.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;
+  letter-spacing:0.4px;display:block;margin-bottom:12px;
+}
+.rep-location-hint{font-size:12px;color:var(--ink-soft);margin-top:8px;}
+.rep-location-hint.error{color:var(--red);font-weight:600;}
+.status-toggle-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;
+  font-size:11.5px;font-weight:700;cursor:pointer;border:none;
+}
+.status-toggle-pill::before{content:'';width:6px;height:6px;border-radius:50%;}
+.status-toggle-pill.active-pill{background:var(--green-bg);color:var(--green);}
+.status-toggle-pill.active-pill::before{background:var(--green);}
+.status-toggle-pill.inactive-pill{background:#eceff3;color:#7a8aa3;}
+.status-toggle-pill.inactive-pill::before{background:#9aa7bd;}
+
+/* ============ MOBILE MENU TOGGLE ============ */
+.menu-toggle{display:none;background:none;border:none;color:var(--navy-950);padding:6px;}
+.menu-toggle svg{width:22px;height:22px;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1200px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr);}
+  .form-grid{grid-template-columns:repeat(2,1fr);}
+  .report-grid{grid-template-columns:repeat(2,1fr);}
+  .settings-grid{grid-template-columns:1fr;}
+}
+@media (max-width:900px){
+  .sidebar{
+    position:fixed;left:0;top:0;transform:translateX(-100%);
+    transition:transform 0.25s ease;box-shadow:var(--shadow-pop);
+  }
+  .sidebar.open{transform:translateX(0);}
+  .menu-toggle{display:flex;}
+  .content{padding:20px 16px 60px;}
+  .topbar{padding:14px 16px;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:560px){
+  .kpi-grid{grid-template-columns:1fr 1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .field.span-2{grid-column:span 1;}
+  .report-grid{grid-template-columns:1fr;}
+  .progress-stats{gap:20px;}
+  .topbar-actions{flex-wrap:wrap;}
+  .topbar-title{font-size:17px;}
+  .topbar{flex-wrap:wrap;}
+  .dash-toolbar{flex-wrap:wrap;gap:10px;}
+  .modal-box-wide{padding:18px;}
+  .rep-modal-toolbar{flex-direction:column;align-items:stretch;}
+  .rep-modal-toolbar .search-box{max-width:none;}
+  #addRepBtn{margin-left:0 !important;width:100%;justify-content:center;}
+}
+
+@media print{
+  .sidebar, .topbar, .menu-toggle, .form-actions, .row-actions, .table-controls, .modal-overlay, .toast-stack{display:none !important;}
+  .content{padding:0;}
+  .section-card{box-shadow:none;border:1px solid #ccc;break-inside:avoid;}
+  body{background:#fff;}
+  .app-shell{display:block;}
+}
+</style>
+
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div class="brand-text">
+        <div class="brand-name">MWORK</div>
+        <div class="brand-sub">Sales Operations</div>
+      </div>
+    </div>
+    <ul class="nav-list" id="navList">
+      <li class="nav-section-label">Overview</li>
+      <li class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Executive Dashboard
+      </li>
+      <li class="nav-section-label">Operations</li>
+      <li class="nav-item" data-view="entry">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        New Lead Entry
+      </li>
+      <li class="nav-item" data-view="pipeline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        Sales Pipeline
+      </li>
+      <li class="nav-section-label">Reporting</li>
+      <li class="nav-item" data-view="daily">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>
+        Daily Report
+      </li>
+      <li class="nav-item" data-view="mtd">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        Month-To-Date
+      </li>
+      <li class="nav-item" data-view="team">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="18" cy="9" r="2.5"/><path d="M16 21c.3-2.5 1.7-4 3.5-4.4"/></svg>
+        Team Performance
+      </li>
+      <li class="nav-section-label">Admin</li>
+      <li class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 008.6 19.6a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H2.5a2 2 0 110-4h.09A1.65 1.65 0 004.4 8.6a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 008.6 4.4a1.65 1.65 0 001-1.51V2.5a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V8.6c0 .68.39 1.29 1 1.51h.09a2 2 0 110 4H21a1.65 1.65 0 00-1.51 1z"/></svg>
+        Target Settings
+      </li>
+    </ul>
+    <div class="sidebar-footer" id="sidebarFooter">
+      <span class="dot" id="sidebarSyncDot"></span><span id="sidebarSyncText">Local only &mdash; not synced</span>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="menu-toggle" id="menuToggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1 class="topbar-title" id="viewTitle">Executive Dashboard</h1>
+          <div class="topbar-date" id="todayDate"></div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" id="exportCsvBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Export CSV
+        </button>
+        <button class="btn btn-ghost btn-sm" id="printBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+          Print
+        </button>
+        <button class="btn btn-primary btn-sm" data-view-link="entry">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          New Lead
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- ===== DASHBOARD VIEW ===== -->
+      <section class="view active" id="view-dashboard">
+
+        <div class="dash-toolbar">
+          <span class="dash-toolbar-label">Executive Overview</span>
+          <button class="btn btn-ghost btn-sm" id="manageRepsBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><circle cx="18" cy="9" r="2.5"/><path d="M16 21c.3-2.5 1.7-4 3.5-4.4"/></svg>
+            Manage Representatives
+          </button>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow">Workforce</span><h2>Representative Metrics</h2></div>
+            <span class="section-head-meta" id="repMetricsMeta"></span>
+          </div>
+          <div class="report-grid" id="repMetricsGrid"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <span class="section-eyebrow" id="targetMonthLabel">June Target</span>
+              <h2>Monthly Target Progress</h2>
+            </div>
+            <div class="section-head-meta" id="targetUpdatedMeta"></div>
+          </div>
+          <div class="progress-stats">
+            <div class="progress-stat"><div class="num" id="pgTarget">100</div><div class="lbl">Target Cars</div></div>
+            <div class="progress-stat"><div class="num" id="pgCurrent">0</div><div class="lbl">Current In-House</div></div>
+            <div class="progress-stat"><div class="num" id="pgPercent">0%</div><div class="lbl">Achieved</div></div>
+            <div class="progress-stat"><div class="num" id="pgRemaining">100</div><div class="lbl">Remaining Cars</div></div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width:0%"><span id="progressFillLabel"></span></div>
+          </div>
+          <div class="progress-track-labels">
+            <span>0</span>
+            <span id="trackTargetLabel">Target: 100</span>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow">Live Feed</span><h2>Recent Activity</h2></div>
+            <span class="section-head-meta">Last 8 updates</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Representative</th><th>Location</th><th>Client</th><th>Vehicle</th><th>Status</th><th>Date In</th>
+              </tr></thead>
+              <tbody id="recentActivityBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ENTRY VIEW ===== -->
+      <section class="view" id="view-entry">
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow" id="entryFormEyebrow">Quick Entry</span><h2 id="entryFormTitle">New Lead Entry</h2></div>
+          </div>
+
+          <div class="paste-box" id="pasteBoxWrap">
+            <div class="paste-box-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+              <span>Paste lead info from Slack or email &mdash; we'll fill out the form for you</span>
+            </div>
+            <textarea id="pasteTextarea" placeholder="Paste the full lead block here (Name, Location, Estimator, Year/VIN, Booked on Calendar, etc.)..." rows="3"></textarea>
+            <div class="paste-box-actions">
+              <button type="button" class="btn btn-gold btn-sm" id="parsePasteBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4.5L6 21l1.5-7.5L2 9h7z"/></svg>
+                Auto-Fill Form
+              </button>
+              <span id="pasteStatusMsg"></span>
+            </div>
+          </div>
+
+          <div class="parse-warning" id="parseWarning" style="display:none;"></div>
+
+          <form id="leadForm">
+            <input type="hidden" id="leadId">
+            <div class="form-grid">
+              <div class="field">
+                <label for="f-location">Location</label>
+                <select id="f-location" required>
+                  <option value="">Select location</option>
+                  <option>Columbus - Kenny</option>
+                  <option>Columbus - Grove</option>
+                  <option>Cincinnati</option>
+                  <option>Toledo</option>
+                  <option>Cleveland</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-rep">Representative</label>
+                <select id="f-rep" required>
+                  <option value="">Select location first</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label for="f-client">Client Name</label>
+                <input type="text" id="f-client" placeholder="Client full name" required>
+              </div>
+              <div class="field span-2">
+                <label for="f-vehicle">Vehicle</label>
+                <input type="text" id="f-vehicle" placeholder="Year, Make, Model" required>
+              </div>
+              <div class="field span-2">
+                <label for="f-vin">VIN</label>
+                <input type="text" id="f-vin" placeholder="17-character VIN" maxlength="17" style="font-family:var(--font-mono);text-transform:uppercase;">
+              </div>
+              <div class="field">
+                <label for="f-posted">Posted Date</label>
+                <input type="date" id="f-posted" required>
+              </div>
+              <div class="field">
+                <label for="f-datein">Date In</label>
+                <input type="date" id="f-datein">
+              </div>
+              <div class="field">
+                <label for="f-ro">RO Number</label>
+                <input type="text" id="f-ro" placeholder="RO-00000">
+              </div>
+              <div class="field">
+                <label for="f-status">Status</label>
+                <select id="f-status">
+                  <option>Posted</option>
+                  <option>In-House</option>
+                  <option>Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="clearFormBtn">Clear Form</button>
+              <button type="submit" class="btn btn-primary" id="submitLeadBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                Save Lead
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== PIPELINE VIEW ===== -->
+      <section class="view" id="view-pipeline">
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow">All Records</span><h2>Live Sales Pipeline</h2></div>
+            <span class="section-head-meta" id="pipelineCount"></span>
+          </div>
+          <div class="table-controls">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" id="searchInput" placeholder="Search client, VIN, RO, vehicle...">
+            </div>
+            <select class="filter-select" id="filterStatus">
+              <option value="">All Statuses</option>
+              <option>Posted</option>
+              <option>In-House</option>
+              <option>Cancelled</option>
+            </select>
+            <select class="filter-select" id="filterLocation">
+              <option value="">All Locations</option>
+              <option>Columbus - Kenny</option>
+              <option>Columbus - Grove</option>
+              <option>Cincinnati</option>
+              <option>Toledo</option>
+              <option>Cleveland</option>
+            </select>
+            <select class="filter-select" id="filterRep">
+              <option value="">All Representatives</option>
+            </select>
+            <input type="date" class="filter-select" id="filterDate" style="padding:9px 12px;">
+            <button class="btn btn-ghost btn-sm" id="clearFiltersBtn">Clear Filters</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>Representative</th><th>Location</th><th>Client</th><th>Vehicle</th><th>VIN</th><th>Posted</th><th>Date In</th><th>RO #</th><th>Status</th><th class="col-actions">Actions</th>
+              </tr></thead>
+              <tbody id="pipelineBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== DAILY REPORT VIEW ===== -->
+      <section class="view" id="view-daily">
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow">Today</span><h2>Daily Report</h2></div>
+            <input type="date" class="filter-select" id="dailyReportDate">
+          </div>
+          <div class="report-grid" id="dailyTotalsGrid"></div>
+          <div id="dailyByRegion"></div>
+        </div>
+      </section>
+
+      <!-- ===== MTD REPORT VIEW ===== -->
+      <section class="view" id="view-mtd">
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow" id="mtdEyebrow">This Month</span><h2>Month-To-Date Report</h2></div>
+            <span class="section-head-meta" id="mtdMeta"></span>
+          </div>
+          <div class="report-grid" id="mtdTotalsGrid"></div>
+
+          <div class="region-table-title">By Location</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Location</th><th>Posted</th><th>In-House</th><th>Cancelled</th><th>Conversion %</th><th>Target Achv. %</th></tr></thead>
+              <tbody id="mtdLocationBody"></tbody>
+            </table>
+          </div>
+
+          <div class="region-table-title">By Representative</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Representative</th><th>Posted</th><th>In-House</th><th>Cancelled</th><th>Conversion %</th></tr></thead>
+              <tbody id="mtdRepBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TEAM PERFORMANCE VIEW ===== -->
+      <section class="view" id="view-team">
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow">All-Time</span><h2>Team Performance Ranking</h2></div>
+            <span class="section-head-meta">Ranked by In-House volume</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Rank</th><th>Representative</th><th>Posted</th><th>In-House</th><th>Cancelled</th><th>Conversion Rate</th></tr></thead>
+              <tbody id="teamRankBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SETTINGS VIEW ===== -->
+      <section class="view" id="view-settings">
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow">Connection</span><h2>Google Sheets Sync</h2></div>
+            <span class="section-head-meta" id="syncStatusBadge">
+              <span class="sync-dot offline"></span>Not connected
+            </span>
+          </div>
+          <div id="syncSetupBlock">
+            <p style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin-bottom:16px;max-width:640px;">
+              Connect a Google Sheet to make this dashboard shared and online. Everyone who opens this same app file and connects to the same Sheet will see live, synced data &mdash; no separate server needed.
+            </p>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:14px;">
+              <div class="field">
+                <label for="gClientId">Google Client ID</label>
+                <input type="text" id="gClientId" placeholder="xxxxxxxxxxxx.apps.googleusercontent.com">
+              </div>
+              <div class="field">
+                <label for="gSheetId">Google Sheet ID</label>
+                <input type="text" id="gSheetId" placeholder="from the Sheet's URL">
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="gConnectBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Connect Google Account
+              </button>
+              <button class="btn btn-ghost btn-sm" id="gDisconnectBtn" style="display:none;">Disconnect</button>
+              <button class="btn btn-ghost btn-sm" id="gSyncNowBtn" style="display:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+                Sync Now
+              </button>
+              <span id="gConnectMsg" style="font-size:12.5px;font-weight:600;"></span>
+            </div>
+            <p style="font-size:12px;color:var(--ink-soft);margin-top:14px;">
+              First time setting this up? See the step-by-step guide below.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow">One-Time Setup</span><h2>Setup Guide</h2></div>
+          </div>
+          <ol class="setup-steps">
+            <li><strong>Create a Google Sheet.</strong> Open <a href="https://sheets.google.com" target="_blank" rel="noopener">sheets.google.com</a>, create a blank sheet, name it "MWORK Leads". Copy the long ID from its URL between <code>/d/</code> and <code>/edit</code> &mdash; paste it into <strong>Google Sheet ID</strong> above.</li>
+            <li><strong>Create a Google Cloud project.</strong> Go to <a href="https://console.cloud.google.com" target="_blank" rel="noopener">console.cloud.google.com</a>, create a new project (any name, e.g. "MWORK Sales").</li>
+            <li><strong>Enable the Sheets API.</strong> In that project, search "Google Sheets API" in the top search bar, open it, click <strong>Enable</strong>.</li>
+            <li><strong>Create an OAuth Client ID.</strong> Go to <strong>APIs &amp; Services &rarr; Credentials &rarr; Create Credentials &rarr; OAuth client ID</strong>. Choose <strong>Web application</strong>. Under "Authorized JavaScript origins," add the web address this app is hosted at (e.g. your Google Drive preview link or wherever you upload index.html). Click Create, then copy the Client ID &mdash; paste it into <strong>Google Client ID</strong> above.</li>
+            <li><strong>Connect.</strong> Click <strong>Connect Google Account</strong> above and approve access. The app will create header rows in your Sheet automatically the first time.</li>
+            <li><strong>Share with your team.</strong> Share the Google Sheet (Editor access) with teammates, and share this app's HTML file or Drive link with them too. Everyone connects with their own Google account to the same Sheet ID.</li>
+          </ol>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div><span class="section-eyebrow">Admin</span><h2>Target Settings</h2></div>
+          </div>
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3>Monthly Target</h3>
+              <div class="target-row">
+                <div class="field" style="flex:1;">
+                  <label for="targetMonthInput">Month</label>
+                  <input type="month" id="targetMonthInput">
+                </div>
+                <div class="field" style="flex:1;">
+                  <label for="targetCountInput">Target (cars)</label>
+                  <input type="number" id="targetCountInput" min="1" placeholder="e.g. 100">
+                </div>
+                <button class="btn btn-primary" id="saveTargetBtn">Save Target</button>
+              </div>
+              <p style="font-size:12px;color:var(--ink-soft);margin-top:12px;">
+                Only <strong>In-House</strong> records count toward target achievement. Posted and Cancelled leads are excluded.
+              </p>
+            </div>
+            <div class="settings-card">
+              <h3>Data &amp; Export</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <button class="btn btn-ghost" id="settingsExportCsv" style="justify-content:flex-start;">Export All Records (CSV)</button>
+                <button class="btn btn-ghost" id="settingsExportDailyXls" style="justify-content:flex-start;">Export Daily Report (Excel)</button>
+                <button class="btn btn-ghost" id="settingsExportMtdXls" style="justify-content:flex-start;">Export MTD Report (Excel)</button>
+                <button class="btn btn-ghost" id="settingsPrintPdf" style="justify-content:flex-start;">Export / Print PDF</button>
+              </div>
+              <div class="danger-zone">
+                <h4>Reset All Data</h4>
+                <p>Permanently deletes every lead record stored on this device. This cannot be undone.</p>
+                <button class="btn btn-danger-ghost btn-sm" id="resetDataBtn">Erase All Records</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ============ CONFIRM MODAL ============ -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box">
+    <h3 id="confirmTitle">Are you sure?</h3>
+    <p id="confirmMessage">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="confirmCancelBtn">Cancel</button>
+      <button class="btn btn-primary" style="background:var(--red);" id="confirmOkBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REPRESENTATIVE MANAGEMENT MODAL ============ -->
+<div class="modal-overlay" id="repModal">
+  <div class="modal-box modal-box-wide">
+
+    <!-- LIST PANEL -->
+    <div id="repListPanel">
+      <div class="modal-head">
+        <div>
+          <span class="section-eyebrow">Admin</span>
+          <h3>Representative Management</h3>
+        </div>
+        <button class="icon-btn" id="repModalCloseBtn" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="rep-modal-toolbar">
+        <div class="search-box" style="max-width:260px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="repSearchInput" placeholder="Search representatives...">
+        </div>
+        <select class="filter-select" id="repFilterLocation">
+          <option value="">All Locations</option>
+          <option>Columbus - Kenny</option>
+          <option>Columbus - Grove</option>
+          <option>Cincinnati</option>
+          <option>Toledo</option>
+          <option>Cleveland</option>
+        </select>
+        <select class="filter-select" id="repFilterStatus">
+          <option value="">All Statuses</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+        <button class="btn btn-primary btn-sm" id="addRepBtn" style="margin-left:auto;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Add Representative
+        </button>
+      </div>
+
+      <div class="table-wrap rep-table-wrap">
+        <table>
+          <thead><tr>
+            <th>Representative</th><th>Location 1</th><th>Location 2</th><th>Total Leads</th><th>MTD Sales</th><th>Status</th><th class="col-actions">Edit</th>
+          </tr></thead>
+          <tbody id="repTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EDIT/CREATE PANEL -->
+    <div id="repEditPanel" style="display:none;">
+      <div class="modal-head">
+        <div>
+          <span class="section-eyebrow" id="repEditEyebrow">New Representative</span>
+          <h3 id="repEditTitle">Add Representative</h3>
+        </div>
+        <button class="icon-btn" id="repEditBackBtn" title="Back to list">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+      </div>
+
+      <input type="hidden" id="rep-id">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+        <div class="field">
+          <label for="rep-name">Representative Name</label>
+          <input type="text" id="rep-name" placeholder="Full name" required>
+        </div>
+        <div class="field">
+          <label for="rep-status">Status</label>
+          <select id="rep-status">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rep-employeeId">Employee ID <span class="optional-tag">optional</span></label>
+          <input type="text" id="rep-employeeId" placeholder="e.g. EMP-0231">
+        </div>
+        <div class="field">
+          <label for="rep-phone">Contact Number <span class="optional-tag">optional</span></label>
+          <input type="text" id="rep-phone" placeholder="e.g. (614) 555-0123">
+        </div>
+      </div>
+
+      <div class="rep-location-assign">
+        <label class="rep-location-assign-label">Location Assignments <span class="optional-tag">up to 2</span></label>
+        <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="field">
+            <label for="rep-loc1">Location 1</label>
+            <select id="rep-loc1">
+              <option value="">None</option>
+              <option>Columbus - Kenny</option>
+              <option>Columbus - Grove</option>
+              <option>Cincinnati</option>
+              <option>Toledo</option>
+              <option>Cleveland</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rep-loc2">Location 2</label>
+            <select id="rep-loc2">
+              <option value="">None</option>
+              <option>Columbus - Kenny</option>
+              <option>Columbus - Grove</option>
+              <option>Cincinnati</option>
+              <option>Toledo</option>
+              <option>Cleveland</option>
+            </select>
+          </div>
+        </div>
+        <p class="rep-location-hint" id="repLocationHint">A representative can be assigned to a maximum of two locations.</p>
+      </div>
+
+      <div class="modal-actions" style="justify-content:space-between;margin-top:22px;">
+        <button class="btn btn-danger-ghost btn-sm" id="deleteRepBtn" style="display:none;">Delete Representative</button>
+        <div style="display:flex;gap:10px;margin-left:auto;">
+          <button class="btn btn-ghost" id="cancelRepEditBtn">Cancel</button>
+          <button class="btn btn-primary" id="saveRepBtn">Save Representative</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
